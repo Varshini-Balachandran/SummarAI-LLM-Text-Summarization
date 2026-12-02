@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Summarizer</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app-container">
+
+
+        <!-- ==========================================
+             SIDEBAR
+        =========================================== -->
+
+        <aside class="sidebar">
+
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <!-- <div class="logo-icon">
+                    ✦
+                </div> -->
+
+                <div>
+
+                    <h2>
+                        Summarization
+                    </h2>
+
+                    <!-- <p>
+                        AI Summarizer
+                    </p> -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Summarization Modes -->
+
+            <div class="sidebar-section">
+
+                <p class="section-title">
+                    SUMMARIZE
+                </p>
+
+
+                <!-- General Text -->
+
+                <button
+                    class="mode-btn active"
+                    id="generalModeBtn"
+                >
+
+                    <span>📝</span>
+
+                    <span>
+                        General Text
+                    </span>
+
+                </button>
+
+
+                <!-- News Article -->
+
+                <button
+                    class="mode-btn"
+                    id="newsModeBtn"
+                >
+
+                    <span>📰</span>
+
+                    <span>
+                        News Article
+                    </span>
+
+                </button>
+
+
+                <!-- PDF -->
+
+                <button
+                    class="mode-btn"
+                    id="pdfModeBtn"
+                >
+
+                    <span>📄</span>
+
+                    <span>
+                        PDF Document
+                    </span>
+
+                </button>
+
+
+                <!-- YouTube -->
+
+                <button
+                    class="mode-btn"
+                    id="youtubeModeBtn"
+                >
+
+                    <span>▶</span>
+
+                    <span>
+                        YouTube Video
+                    </span>
+
+                </button>
+
+
+                <!-- Research Paper -->
+
+                <button
+                    class="mode-btn"
+                    id="researchModeBtn"
+                >
+
+                    <span>📚</span>
+
+                    <span>
+                        Research Paper
+                    </span>
+
+                </button>
+
+
+                <!-- Meeting -->
+
+                <button
+                    class="mode-btn"
+                    id="meetingModeBtn"
+                >
+
+                    <span>🎙</span>
+
+                    <span>
+                        Meeting Transcript
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Sidebar Bottom -->
+
+            <div class="sidebar-bottom">
+
+                <!-- <p>
+                    Powered by
+                </p> -->
+
+                <strong>
+                    Qwen2.5-7B-Instruct
+                </strong>
+
+                <span>
+                    Google Colab · Tesla T4
+                </span>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ==========================================
+             MAIN CONTENT
+        =========================================== -->
+
+        <main class="main-content">
+
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div>
+<!-- 
+                    <p class="welcome-text">
+                        AI-Powered Summarization
+                    </p> -->
+
+                    <h1>
+                        Summarize anything.
+                    </h1>
+
+                </div>
+
+
+                <!-- <div class="status-badge">
+
+                    <span class="status-dot"></span>
+
+                    AI Ready
+
+                </div> -->
+
+            </header>
+
+
+            <!-- Current Mode -->
+
+            <section class="mode-header">
+
+                <div>
+
+                    <span class="mode-label">
+                        CURRENT MODE
+                    </span>
+
+                    <h2>
+                        General Text
+                    </h2>
+
+                    <!-- <p>
+                        Paste your text below
+                    </p> -->
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 INPUT CARD
+            =========================================== -->
+
+            <section class="card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Enter your text
+                        </h3>
+
+                        <p>
+                            Paste the content you want to summarize.
+                        </p>
+
+                    </div>
+
+
+                    <span class="input-type">
+                        TEXT
+                    </span>
+
+                </div>
+
+
+                <!-- File input is dynamically created
+                     for PDF and Research Paper modes -->
+
+
+                <textarea
+                    id="textInput"
+                    placeholder="Paste your text here..."
+                ></textarea>
+
+
+                <div class="input-footer">
+
+                    <span id="characterCount">
+                        0 characters
+                    </span>
+
+
+                    <button id="summarizeBtn">
+
+                        <span>
+                            ✦
+                        </span>
+
+                        Summarize
+
+                    </button>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ==========================================
+                 SUMMARY CARD
+            =========================================== -->
+
+            <section class="card summary-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Summary
+                        </h3>
+
+                        <!-- <p>
+                            Summary will appear here.
+                        </p> -->
+
+                    </div>
+
+
+                    <!-- <span class="output-type">
+                        AI OUTPUT
+                    </span> -->
+
+                </div>
+
+
+                <div
+                    id="summaryOutput"
+                    class="summary-output"
+                >
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ✦
+                        </div>
+
+                        <p>
+                            Summary will appear here.
+                        </p>
+
+                        <span>
+                            Enter some text above and click Summarize.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer class="footer">
+
+                <span>
+                    Summarization
+                </span>
+
+                <span>
+                    •
+                </span>
+
+                <span>
+                    Qwen2.5-7B-Instruct
+                </span>
+
+            </footer>
+
+
+        </main>
+
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
